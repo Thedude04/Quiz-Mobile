@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TikTok LIVE QUIZ Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tt-black: #05030b;
+      --tt-cyan: #7df9ff;
+      --tt-pink: #ff3ea8;
+      --tt-white: #ffffff;
+      --gold: #ffd66b;
+      --panel: rgba(13, 14, 28, 0.96);
+      --glass: rgba(255, 255, 255, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    html, body {
+      margin: 0; padding: 0;
+      width: 100vw; height: 100vh;
+      overflow: hidden;
+      background: #000;
+      font-family: "Cairo", sans-serif;
+      color: var(--tt-white);
+    }
+
+    /* Background TikTok Neon */
+    body {
+      background: 
+        radial-gradient(circle at 50% -10%, rgba(255, 62, 168, 0.2), transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(125, 249, 255, 0.15), transparent 40%),
+        linear-gradient(180deg, #05050a 0%, #0a0b1e 100%);
+    }
+
+    .live-app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      position: relative;
+    }
+
+    /* --- HEADER BROADCAST (12%) --- */
+    .header-broadcast {
+      height: 12%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--panel);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+
+    .brand-row { display: flex; justify-content: space-between; align-items: center; }
+    .live-tag {
+      background: #fe2c55;
+      color: white;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      animation: pulse 1.5s infinite;
+    }
+    h1 { margin: 0; font-size: 1.3rem; font-weight: 900; text-shadow: 0 0 10px var(--tt-pink); }
+    
+    .stats-bar { display: flex; gap: 8px; margin-top: 8px; }
+    .mini-pill {
+      background: var(--glass);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 700;
+    }
+
+    /* --- ACTION ZONE (50%) --- */
+    .action-zone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+      z-index: 5;
+    }
+
+    /* Timer Géant */
+    .timer-giant {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 10px solid var(--glass);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, rgba(125, 249, 255, 0.1), transparent);
+      box-shadow: 0 0 50px rgba(125, 249, 255, 0.2);
+      margin-bottom: 20px;
+    }
+    .timer-val { font-size: 6rem; font-weight: 900; line-height: 1; color: var(--tt-cyan); }
+    .timer-label { font-size: 1.2rem; font-weight: 700; opacity: 0.8; }
+
+    /* Cartes de Contenu */
+    .content-card-premium {
+      width: 92%;
+      background: var(--panel);
+      border-radius: 30px;
+      padding: 25px;
+      text-align: center;
+      border: 2px solid var(--tt-cyan);
+      box-shadow: 0 0 40px rgba(125, 249, 255, 0.2);
+      animation: slideIn 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    }
+    .content-text { font-size: 1.6rem; line-height: 1.4; font-weight: 800; margin: 0; }
+    
+    .gift-display { display: none; flex-direction: column; align-items: center; }
+    .gift-display img { width: 160px; height: 160px; object-fit: contain; filter: drop-shadow(0 0 20px var(--gold)); }
+    .gift-title { color: var(--gold); font-size: 1.8rem; margin-top: 10px; font-weight: 900; }
+
+    /* --- GRILLE SIMPLIFIÉE (35%) --- */
+    .board-container {
+      height: 35%;
+      background: rgba(0,0,0,0.4);
+      border-radius: 30px 30px 0 0;
+      padding: 20px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .grid-live {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+    .cell-live {
+      aspect-ratio: 1;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1a1b3a, #0d0e22);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      font-size: 1.6rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+    .cell-live.opened {
+      background: #05050a;
+      border: 2px solid #fe2c55;
+      color: #fe2c55;
+      opacity: 0.5;
+    }
+
+    /* --- CTA & FOOTER --- */
+    .cta-banner {
+      background: linear-gradient(90deg, #fe2c55, #ff3ea8);
+      padding: 12px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      z-index: 10;
+    }
+
+    .backstage {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      gap: 10px;
+      opacity: 0.4;
+      z-index: 20;
+    }
+    .backstage button {
+      background: white; border: 0; border-radius: 8px;
+      padding: 5px 10px; font-weight: 900; font-size: 0.7rem;
+    }
+
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    @keyframes slideIn { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="live-app">
+    
+    <!-- BACKSTAGE (Invisible en Stream) -->
+    <div class="backstage">
+        <button onclick="location.reload()">RELOAD</button>
+        <button onclick="reshuffleBoard()">SHUFFLE</button>
+    </div>
+
+    <!-- HEADER BROADCAST -->
+    <header class="header-broadcast">
+      <div class="brand-row">
+        <h1>مسابقات سمورة QUIZ</h1>
+        <div class="live-tag">LIVE</div>
+      </div>
+      <div class="stats-bar">
+        <div class="mini-pill" id="openedStat">0 تم فتحها</div>
+        <div class="mini-pill" id="remainingStat">100 متبقي</div>
+        <div class="mini-pill" style="color:var(--gold)">JACKPOT 🔥</div>
+      </div>
+    </header>
+
+    <!-- ACTION ZONE -->
+    <main class="action-zone">
+      
+      <!-- Timer Central -->
+      <div id="timerGiant" class="timer-giant">
+        <div class="timer-val" id="timerNum">15</div>
+        <div class="timer-label">ثانية</div>
+      </div>
+
+      <!-- Content Display -->
+      <div id="contentCard" class="content-card-premium">
+        <div id="textMode">
+            <p id="mainText" class="content-text">اختر رقمًا من اللوحة للمشاركة!</p>
+        </div>
+        
+        <div id="giftMode" class="gift-display">
+            <img id="giftImg" src="" alt="Gift">
+            <div id="giftLabel" class="gift-title">CADEAU</div>
+            <p id="giftValue" style="margin:5px 0 0; color:var(--tt-cyan); font-weight:800;"></p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- BOARD GRID -->
+    <section class="board-container">
+      <div class="grid-live" id="mainGrid"></div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+        👇 أكتب الجواب في التعليقات الآن 👇
+    </div>
+
+  </div>
+
+  <script>
+    // Configuration & Data
+    const TOTAL_CELLS = 153;
+    const TIMER_DURATION = 15;
+
+    // Vos données originales
+    const questions = ["ما هي عاصمة المغرب؟","ما هو اللون الغالب في العلم المغربي؟","ما هو اللون الذي تتوسط به نجمة العلم المغربي؟","ما اسم المدينة المغربية المعروفة بلقب العاصمة الاقتصادية؟","ما اسم المدينة المغربية المشهورة بساحة جامع الفنا؟","ما اسم المدينة المغربية المعروفة بالمدينة الزرقاء؟","ما اسم المضيق الذي يفصل المغرب عن إسبانيا؟","ما هو أعلى جبل في المغرب؟","في أي سلسلة جبلية يوجد جبل توبقال؟","ما اسم أكبر مدينة مغربية من حيث عدد السكان غالبًا؟"];
+    const giftCatalog = [
+      { image: "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp", label: "Doughnut", coins: 30 },
+      { image: "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/75eb7b4aca24eaa6e566b566c7d21e2f~tplv-obj.webp", label: "Like-Pop", coins: 99 },
+      { image: "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/08af67ab13a8053269bf539fd27f3873.png~tplv-obj.webp", label: "Sunglasses", coins: 199 },
+      { image: "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/e0589e95a2b41970f0f30f6202f5fce6~tplv-obj.webp", label: "Money Gun", coins: 500 },
+      { image: "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/8f471afbcebfda3841a6cc515e381f58~tplv-obj.webp", label: "TikTok Universe", coins: 44999 }
+    ];
+    const challenges = ["هبط تكبس 👇", "هبط تحسب البط 🦆", "عاود لينا نكتة 🎤", "هبط الكسول 🛋️"];
+
+    let shuffledItems = [];
+    let opened = new Set();
+    let timerInterval = null;
+
+    function initGame() {
+        // Remplissage hybride pour atteindre TOTAL_CELLS
+        const baseItems = [
+            ...questions.map(q => ({ type: 'question', val: q })),
+            ...giftCatalog.map(g => ({ type: 'gift', ...g })),
+            ...challenges.map(c => ({ type: 'challenge', val: c }))
+        ];
+        
+        shuffledItems = [...baseItems];
+        while(shuffledItems.length < TOTAL_CELLS) {
+            shuffledItems.push(baseItems[Math.floor(Math.random() * baseItems.length)]);
+        }
+        shuffledItems = shuffledItems.sort(() => Math.random() - 0.5);
+        
+        renderBoard();
+        updateStats();
+    }
+
+    function renderBoard() {
+        const grid = document.getElementById('mainGrid');
+        grid.innerHTML = '';
+        for(let i=0; i<TOTAL_CELLS; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell-live';
+            cell.innerText = i + 1;
+            cell.onclick = () => revealItem(i, cell);
+            grid.appendChild(cell);
+        }
+    }
+
+    function revealItem(idx, el) {
+        if(opened.has(idx)) return;
+        opened.add(idx);
+        el.classList.add('opened');
+        updateStats();
+
+        const item = shuffledItems[idx];
+        resetDisplay();
+
+        if(item.type === 'question') {
+            document.getElementById('textMode').style.display = 'block';
+            document.getElementById('mainText').innerText = item.val;
+            document.getElementById('timerGiant').style.display = 'flex';
+            startTimer();
+        } else if(item.type === 'gift') {
+            document.getElementById('giftMode').style.display = 'flex';
+            document.getElementById('giftImg').src = item.image;
+            document.getElementById('giftLabel').innerText = item.label;
+            document.getElementById('giftValue').innerText = item.coins + " COINS";
+        } else {
+            document.getElementById('textMode').style.display = 'block';
+            document.getElementById('mainText').innerText = item.val;
+            document.getElementById('mainText').style.color = 'var(--tt-pink)';
+        }
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        let timeLeft = TIMER_DURATION;
+        const display = document.getElementById('timerNum');
+        display.innerText = timeLeft;
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            display.innerText = timeLeft;
+            if(timeLeft <= 0) {
+                clearInterval(timerInterval);
+                display.innerText = "!";
+            }
+        }, 1000);
+    }
+
+    function resetDisplay() {
+        document.getElementById('textMode').style.display = 'none';
+        document.getElementById('giftMode').style.display = 'none';
+        document.getElementById('timerGiant').style.display = 'none';
+        document.getElementById('mainText').style.color = 'white';
+        clearInterval(timerInterval);
+    }
+
+    function updateStats() {
+        document.getElementById('openedStat').innerText = opened.size + " تم فتحها";
+        document.getElementById('remainingStat').innerText = (TOTAL_CELLS - opened.size) + " متبقي";
+    }
+
+    function reshuffleBoard() {
+        if(confirm("إعادة خلط اللوحة؟")) {
+            opened.clear();
+            initGame();
+        }
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
